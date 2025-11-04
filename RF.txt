@@ -1,0 +1,23 @@
+ID	Requisito Funcional			Funções (Ações CRUDI)						Descrição Simples
+
+RF01	Gestão de Veículos	Inserir, Consultar, Atualizar, Excluir, (Visualizar Km)	Gerenciar o cadastro completo dos veículos da frota.
+
+RF02	Gestão de Manutenção	Inserir, Consultar, Atualizar, Excluir,	Registrar e gerenciar os detalhes de cada serviço (preventivo ou corretivo).
+
+
+RF03	Consulta de Histórico	Consultar, (Filtrar)	Buscar todo o histórico de manutenções e custos de um veículo.
+
+
+RF04	Gestão de Custos	Inserir, Consultar, (Somar)	Registrar e acompanhar os custos (peças e mão de obra) de cada manutenção.
+
+
+RF05	Alerta de Revisão	Consultar, (Gerar Alerta)	Emitir notificações automáticas baseadas na quilometragem do veículo.
+
+
+RF06	Gestão de Usuários	Inserir, Consultar, Atualizar, Excluir	Gerenciar o acesso e os dados de Motoristas, Mecânicos e Administradores.
+
+
+RF07	Registro de Quilometragem	Inserir, (Visualizar)	Permitir que o motorista informe a leitura atual do hodômetro.
+
+
+RF08	Geração de Relatórios	Consultar, (Exportar)	Gerar e exportar relatórios de desempenho e custos (por veículo, por período).

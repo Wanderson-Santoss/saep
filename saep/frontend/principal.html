@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TransLog Express</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos específicos para o dashboard - você pode mover para style.css */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #004d99; /* Azul principal */
+            color: white;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        }
+        .sidebar h3 {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+            display: block;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .sidebar li a:hover {
+            background-color: #007bff;
+        }
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+            background-color: #f4f4f9;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 15px;
+        }
+        .alert-box {
+            background-color: #ffdddd;
+            border-left: 5px solid #ff4d4d;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <h3>TransLog Express</h3>
+            <p>Perfil: <span id="userProfile"></span></p>
+            <hr>
+            <ul id="mainMenu">
+                </ul>
+            <button onclick="logout()" style="margin-top: 30px; background-color: #dc3545;">Sair</button>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h2>Dashboard Principal</h2>
+                <p>Bem-vindo(a), <span id="userName">Usuário</span>!</p>
+            </div>
+            
+            <div id="alertPanel" class="alert-box">
+                <p>⚠️ **Alertas Críticos:** 3 Veículos próximos da Revisão de Quilometragem!</p>
+            </div>
+
+            <section id="kpis">
+                <h3>Resumo da Frota</h3>
+                <div id="kpi-cards" style="display: flex; gap: 20px;">
+                    <div class="kpi-card">Total de Veículos: 58</div>
+                    <div class="kpi-card">Manutenções Ativas: 4</div>
+                    <div class="kpi-card">Custo Mês (Previsto): R$ 12.500,00</div>
+                </div>
+            </section>
+
+            <div id="dynamicContent" style="margin-top: 30px;">
+                <p>Selecione uma opção no menu lateral para começar.</p>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+<script src="app.js"></script>
+    <script>
+        // Lógica de autenticação e menu (Item 5)
+        document.addEventListener('DOMContentLoaded', () => {
+            const profile = localStorage.getItem('userProfile');
+            const token = localStorage.getItem('userToken');
+            const userName = localStorage.getItem('userName') || 'Usuário'; // Recupera o nome se estiver salvo
+
+            // Verifica se está logado
+            if (!token || !profile) {
+                window.location.href = 'index.html'; // Redireciona para o login
+                return;
+            }
+
+            document.getElementById('userProfile').textContent = profile;
+            document.getElementById('userName').textContent = userName; // Exibe o nome
+            
+            // Renderiza o menu baseado no perfil
+            renderMenu(profile);
+            
+            // Opcional: Esconder KPIs se não for Admin
+            // CORREÇÃO: Altera 'Admin' para 'Adm'
+            if (profile !== 'Adm') { 
+                document.getElementById('kpis').style.display = 'none';
+                document.getElementById('alertPanel').style.display = 'none'; // Esconde alertas também
+            }
+        });
+
+        function renderMenu(profile) {
+            const menu = document.getElementById('mainMenu');
+            menu.innerHTML = ''; // Limpa o menu
+
+            const menus = {
+                'Adm': [ 
+                    { name: 'Dashboard', link: 'principal.html' },
+                    { name: 'Cadastro de Veículos', link: 'cadastro-veiculos.html' }, 
+                    { name: 'Controle de Manutenção', link: 'controle-manutencao.html' }, 
+                    { name: 'Gestão de Usuários', link: '#' },
+                    { name: 'Relatórios de Custo', link: '#' },
+                ],
+                'Mec': [
+                    { name: 'Dashboard', link: 'principal.html' },
+                    { name: 'Controle de Manutenção', link: 'controle-manutencao.html' }, // Item 7
+                    { name: 'Histórico de Veículos (Consulta)', link: '#' },
+                ],
+                'Mtr': [
+                    { name: 'Dashboard', link: 'principal.html' },
+                    { name: 'Registro de Quilometragem', link: '#' }, // RF07
+                    { name: 'Meus Veículos', link: '#' },
+                ]
+            };
+            
+            // Verifica se o perfil existe no objeto menus, senão usa um menu vazio
+            const menuItens = menus[profile] || []; 
+            
+            // Adiciona os links ao menu
+            menuItens.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<a href="${item.link}">${item.name}</a>`;
+                menu.appendChild(li);
+            });
+        }
+
+        function logout() {
+            localStorage.removeItem('userToken');
+            localStorage.removeItem('userProfile');
+            localStorage.removeItem('userName'); // Limpa o nome também
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

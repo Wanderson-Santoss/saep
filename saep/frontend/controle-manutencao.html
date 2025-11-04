@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Manutenção</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos específicos para a tela de Manutenção */
+        .manut-container { max-width: 1100px; margin: 50px auto; padding: 30px; background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        .fieldset-servicos, .fieldset-pecas { border: 1px solid #ccc; padding: 15px; margin-top: 20px; border-radius: 5px; }
+        .fieldset-servicos legend, .fieldset-pecas legend { font-weight: bold; padding: 0 10px; }
+        .item-row { border-bottom: 1px dashed #eee; padding: 10px 0; }
+        .item-row button { background-color: #dc3545; color: white; padding: 5px 8px; font-size: 0.8em; }
+        .alerta-box { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .multiselect { height: 100px; padding: 5px; border: 1px solid #ccc; width: 100%; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+    <div class="manut-container">
+        <h1>Registro de Manutenção</h1>
+
+        <h2>Alertas de Revisão Iminente</h2>
+        <div id="alertaPanel" class="alerta-box">
+            <p>Carregando alertas...</p>
+        </div>
+        
+        <form id="manutencaoForm">
+            <fieldset>
+                <legend>Dados Principais</legend>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="veiculo_id">Veículo (Placa):</label>
+                        <select id="veiculo_id" required></select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tipo">Tipo de Manutenção:</label>
+                        <select id="tipo" required>
+                            <option value="Preventiva">Preventiva</option>
+                            <option value="Corretiva">Corretiva</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="data_inicio">Data Início:</label>
+                        <input type="date" id="data_inicio" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="data_fim">Data Fim (Conclusão):</label>
+                        <input type="date" id="data_fim">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mecanicos">Mecânicos Envolvidos (Segure Ctrl para selecionar vários):</label>
+                    <select id="mecanicos" multiple class="multiselect" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao_problema">Descrição/Observações:</label>
+                    <textarea id="descricao_problema" rows="3"></textarea>
+                </div>
+            </fieldset>
+
+            <fieldset class="fieldset-servicos">
+                <legend>Serviços Realizados</legend>
+                <div id="servicosContainer">
+                    </div>
+                <button type="button" onclick="appManutencao.addServiceRow()">+ Adicionar Serviço</button>
+            </fieldset>
+
+            <fieldset class="fieldset-pecas">
+                <legend>Peças e Materiais Usados</legend>
+                <div id="pecasContainer">
+                    </div>
+                <button type="button" onclick="appManutencao.addPartRow()">+ Adicionar Peça</button>
+            </fieldset>
+
+            <div style="margin-top: 30px; text-align: right;">
+                <button type="submit" id="submitBtn">Registrar Ordem de Serviço</button>
+            </div>
+            <p id="message" class="error-message"></p>
+        </form>
+
+        <p style="margin-top: 20px;"><a href="principal.html">← Voltar ao Dashboard</a></p>
+    </div>
+    <script src="app-manutencao.js"></script>
+</body>
+</html>

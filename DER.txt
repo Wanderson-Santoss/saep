@@ -1,0 +1,15 @@
+Entidade	Chave Primária (PK)		Atributos (e Chaves Estrangeiras - FK)
+
+USUARIO		ID_Usuario (PK)				Nome, CPF (Único), Login (Único), Senha, Tipo_Perfil (Motorista/Mecânico/Admin)
+
+VEICULO		ID_Veiculo (PK)				Placa (Única), Marca, Modelo, Ano, Capacidade_Carga, Km_Proxima_Revisao
+
+LEITURA_KM	ID_Leitura (PK)				Data_Hora, Quilometragem, ID_Veiculo (FK), ID_Usuario (FK - Motorista)
+
+MANUTENCAO	ID_Manutencao (PK)			Data_Inicio, Data_Fim, Tipo (Preventiva/Corretiva), Descricao_Problema, ID_Veiculo (FK)
+
+SERVICO_DETALHE	ID_Servico (PK)				Descricao_Servico, Custo_Mao_de_Obra, ID_Manutencao (FK)
+
+PECAS_USADAS	ID_PecaUsada (PK)			Nome_Peca, Quantidade, Custo_Unitario, ID_Manutencao (FK)
+
+ALERTA		ID_Alerta (PK)				Data_Alerta, Tipo_Alerta (Km_Atingida/Pneu/Óleo), Status, ID_Veiculo (FK)

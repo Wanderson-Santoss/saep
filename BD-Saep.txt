@@ -1,0 +1,76 @@
+-- Criação do Banco de Dados
+CREATE DATABASE TransLogExpress_Manutencao;
+USE TransLogExpress_Manutencao;
+
+CREATE TABLE USUARIO (
+    ID_Usuario INT PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(100) NOT NULL,
+    CPF VARCHAR(14) NOT NULL UNIQUE,
+    Login VARCHAR(50) NOT NULL UNIQUE,
+    Senha VARCHAR(255) NOT NULL,
+    Tipo_Perfil ENUM('Motorista', 'Mecanico', 'Admin') NOT NULL
+);
+
+
+CREATE TABLE VEICULO (
+    ID_Veiculo INT PRIMARY KEY AUTO_INCREMENT,
+    Placa VARCHAR(10) NOT NULL UNIQUE,
+    Marca VARCHAR(50) NOT NULL,
+    Modelo VARCHAR(50) NOT NULL,
+    Ano YEAR NOT NULL,
+    Capacidade_Carga DECIMAL(10, 2),
+    Km_Proxima_Revisao INT NOT NULL
+);
+
+CREATE TABLE LEITURA_KM (
+    ID_Leitura INT PRIMARY KEY AUTO_INCREMENT,
+    Data_Hora DATETIME NOT NULL,
+    Quilometragem INT NOT NULL,
+    ID_Veiculo INT NOT NULL,
+    ID_Motorista INT NOT NULL,
+    FOREIGN KEY (ID_Veiculo) REFERENCES VEICULO(ID_Veiculo),
+    FOREIGN KEY (ID_Motorista) REFERENCES USUARIO(ID_Usuario) 
+);
+
+CREATE TABLE MANUTENCAO (
+    ID_Manutencao INT PRIMARY KEY AUTO_INCREMENT,
+    Data_Inicio DATE NOT NULL,
+    Data_Fim DATE,
+    Tipo ENUM('Preventiva', 'Corretiva') NOT NULL,
+    Descricao_Problema TEXT,
+    ID_Veiculo INT NOT NULL,
+    FOREIGN KEY (ID_Veiculo) REFERENCES VEICULO(ID_Veiculo)
+);
+
+CREATE TABLE MECANICO_MANUTENCAO (
+    ID_Manutencao INT NOT NULL,
+    ID_Mecanico INT NOT NULL,
+    PRIMARY KEY (ID_Manutencao, ID_Mecanico),
+    FOREIGN KEY (ID_Manutencao) REFERENCES MANUTENCAO(ID_Manutencao),
+    FOREIGN KEY (ID_Mecanico) REFERENCES USUARIO(ID_Usuario) );
+
+CREATE TABLE SERVICO_DETALHE (
+    ID_Servico INT PRIMARY KEY AUTO_INCREMENT,
+    Descricao_Servico VARCHAR(255) NOT NULL,
+    Custo_Mao_de_Obra DECIMAL(10, 2) NOT NULL,
+    ID_Manutencao INT NOT NULL,
+    FOREIGN KEY (ID_Manutencao) REFERENCES MANUTENCAO(ID_Manutencao)
+);
+
+CREATE TABLE PECAS_USADAS (
+    ID_PecaUsada INT PRIMARY KEY AUTO_INCREMENT,
+    Nome_Peca VARCHAR(100) NOT NULL,
+    Quantidade INT NOT NULL,
+    Custo_Unitario DECIMAL(10, 2) NOT NULL,
+    ID_Manutencao INT NOT NULL,
+    FOREIGN KEY (ID_Manutencao) REFERENCES MANUTENCAO(ID_Manutencao)
+);
+
+CREATE TABLE ALERTA (
+    ID_Alerta INT PRIMARY KEY AUTO_INCREMENT,
+    Data_Alerta DATETIME NOT NULL,
+    Tipo_Alerta VARCHAR(100) NOT NULL, -- Ex: "Revisão de 50.000km", "Troca de Pneu", "Vencimento de Licença"
+    Status ENUM('Aberto', 'Resolvido') NOT NULL,
+    ID_Veiculo INT NOT NULL,
+    FOREIGN KEY (ID_Veiculo) REFERENCES VEICULO(ID_Veiculo)
+);
